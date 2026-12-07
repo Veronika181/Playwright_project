@@ -47,32 +47,18 @@ test('Upload download excel validation', async ({ page }) => {
     const downloadPromise = page.waitForEvent('download');
     await page.getByRole('button', { name: 'Download' }).click(); // Click the download button
     const download = await downloadPromise; // Wait for the download to complete
+    const filePath = await download.path(); // path() returns a Promise, so it must be awaited
 
     // Update the downloaded Excel file with the new value
-    await writeExcelTest(textSearch, updateValue, { rowChange: 0, colChange: 2 }, download.path());
+    await writeExcelTest(textSearch, updateValue, { rowChange: 0, colChange: 2 }, filePath);
 
     // Upload the modified Excel file
-    await page.locator("#fileinput").setInputFiles(download.path());
+    await page.locator("#fileinput").setInputFiles(filePath);
 
     // Locate the updated value in the uploaded Excel sheet
     const textLocator = page.getByText(textSearch);
-    const desiredRow = await page.getByRole('row').filter({ has: textLocator });
+    const desiredRow = page.getByRole('row').filter({ has: textLocator });
 
-    // Verify that the updated value is present in the correct cell
-    await expect(desiredRow.locator("td")).toContainText(String(updateValue));
+    // Verify that the updated value is present in the row (cells are divs with role="cell", not <td>)
+    await expect(desiredRow.getByRole('cell').nth(3)).toHaveText(String(updateValue));
 });
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
