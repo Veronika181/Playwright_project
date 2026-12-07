@@ -7,3 +7,5 @@ allure-report/
 cucumber-report.html
 *.xlsx
 .DS_Store
+screenshot.png
+partialScreenshot.png
