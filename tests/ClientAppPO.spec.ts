@@ -1,10 +1,10 @@
 // Import necessary functions from Playwright and other utility modules
 import { test, expect } from '@playwright/test';
- // Import a custom test utility (not used in this example)
+import { customTest } from '../utils_ts/test-base'; // Test with built-in order test data
 import { POManager } from '../pageobjects_ts/POManager'; // Import the Page Object Manager
 
 // Load test data from a JSON file and convert it to a JavaScript object
-const dataset = JSON.parse(JSON.stringify(require("../utils/placeorderTestData.json")));
+const dataset = JSON.parse(JSON.stringify(require("../utils_ts/placeorderTestData.json")));
 
 // Iterate through each data set (product information) for running tests
 for (const data of dataset) {
@@ -92,9 +92,6 @@ customTest(`Client App login`, async ({page,testDataForOrder})=>
 
 })
 
-function customTest(arg0: string, arg1: ({ page, testDataForOrder }: { page: any; testDataForOrder: any; }) => Promise<void>) {
-  throw new Error('Function not implemented.');
-}
 //test files will trigger parallel
 //individual tests in the file will run in sequence
  

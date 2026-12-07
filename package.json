@@ -1,13 +1,15 @@
 {
-  "name": "PlayWrightAutomation",
+  "name": "playwright-project",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "Playwright E2E and API tests with Page Object Model and Cucumber (course project)",
   "scripts": {
+    "test": "npx playwright test",
     "regression": "npx playwright test",
     "webTests": "npx playwright test --grep @Web",
     "APITests": "npx playwright test --grep @API",
-    "SafariNewConfig": "npx playwright test --config playwright.config1.js --project=safari"
+    "mobileSafari": "npx playwright test --config playwright.mobile-safari.config.js --project=safari",
+    "cucumber": "npx cucumber-js --exit",
+    "report": "npx playwright show-report"
   },
   "keywords": [],
   "author": "",
